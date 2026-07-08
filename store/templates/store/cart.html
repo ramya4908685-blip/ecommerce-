@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+    {% load static %}
+<link rel="stylesheet" href="{% static 'store/style.css' %}">
+<link rel="stylesheet" href="{% static 'store/auth_forms.css' %}">
+</head>
+<body>
+<h1>Shopping Cart</h1>
+<table class="styled-table">
+<h3>Laptop</h3>
+<p>Price: ₹50000</p>
+<h3>Mobile Phone</h3>
+<p>Price: ₹20000</p>
+<h3>Total: ₹70000</h3>
+
+<a href="/">Back to Home</a>
+<a href="/order/">Place Order</a>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Detail</title>
+    {% load static %}
+<link rel="stylesheet" href="{% static 'store/style.css' %}">
+<link rel="stylesheet" href="{% static 'store/auth_forms.css' %}">
+</head>
+<body>
+<h1>Order confirmation</h1>
+<p>Your order has been placed successfully.</p>
+<p>Thank you for shopping with us!</p>
+<hr>
+<textarea class="form-control" name="address" placeholder="Enter your delivery address"></textarea>
+<h2>Order Details:</h2>
+<p>product: Laptop</p>
+<p>price: ₹50000</p>
+<p>quantity: 1</p>
+<h3>Total Amount: ₹50000</h3>
+<hr>
+<a href="/"> Home</a>
+<a href="/cart/">Cart</a>
+<a href="/product/">Product Details</a>
+</body>
+</html>

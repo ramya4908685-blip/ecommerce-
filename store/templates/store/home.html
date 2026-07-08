@@ -1,0 +1,225 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy E-Commerce Store</title>
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-shopping-cart logo-icon"></i>
+                <div class="logo-text">
+                    <h1>ShopEasy</h1>
+                    <p>E-Commerce Store</p>
+                </div>
+            </div>
+            
+            <div class="search-bar-container">
+                <input type="text" placeholder="Search for products..." id="product-search">
+                <button class="search-btn" type="button"><i class="fas fa-search"></i></button>
+            </div>
+
+            <nav class="header-nav">
+                <a href="{% url 'home' %}" class="nav-item"><i class="fas fa-home"></i> Home</a>
+                <a href="#" class="nav-item"><i class="fas fa-th"></i> Products</a>
+                <a href="{% url 'cart' %}" class="nav-item cart-icon-wrapper">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                    <span class="cart-badge" id="cart-count">2</span>
+                </a>
+                
+                <a href="{% url 'login' %}" class="nav-item"><i class="fas fa-user"></i> Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="features-ribbon">
+        <div class="feature-item">
+            <i class="fas fa-truck"></i>
+            <div>
+                <h4>Free Delivery</h4>
+                <p>On all orders over ₹499</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-undo"></i>
+            <div>
+                <h4>Easy Returns</h4>
+                <p>7 days return policy</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-shield-alt"></i>
+            <div>
+                <h4>Secure Payment</h4>
+                <p>100% secure payment</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-headset"></i>
+            <div>
+                <h4>24/7 Support</h4>
+                <p>Dedicated support</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="hero-banner">
+        <div class="hero-content">
+            <span class="badge">Big Saving Days</span>
+            <h2>Best Deals on <span class="highlight">Top Products</span></h2>
+            <p>Shop the best products at unbeatable prices</p>
+            <button class="shop-now-btn">Shop Now</button>
+        </div>
+        <div class="hero-image">
+            <img src="{% static 'store/images/smart watch.jpg' %}" alt="Promo Banner" style="max-height: 180px; border-radius: 8px;">
+        </div>
+    </section>
+
+    <main class="products-section">
+        <h2 class="section-title">Our Products</h2>
+        
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{% static 'store/images/laptop.jpg' %}" alt="Laptop">
+                </div>
+                <div class="product-info">
+                    <h3>Laptop</h3>
+                    <p class="price">₹50000</p>
+                    <p class="description">High-performance laptop for students and professionals.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Laptop')"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{% static 'store/images/mobile.jpg' %}" alt="Mobile Phone">
+                </div>
+                <div class="product-info">
+                    <h3>Mobile Phone</h3>
+                    <p class="price">₹12000</p>
+                    <p class="description">Latest Android smartphone with excellent camera features.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Mobile Phone')"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{% static 'store/images/speaker.JPG' %}" alt="Speaker">
+                </div>
+                <div class="product-info">
+                    <h3>Speaker</h3>
+                    <p class="price">₹4000</p>
+                    <p class="description">High quality sound speaker with deep bass.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Speaker')"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{% static 'store/images/camera.jpg' %}" alt="Camera">
+                </div>
+                <div class="product-info">
+                    <h3>Camera</h3>
+                    <p class="price">₹35000</p>
+                    <p class="description">Ultra-HD mirrorless camera with professional zoom lens.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Camera')"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{% static 'store/images/headphone.jpg' %}" alt="Headphone">
+                </div>
+                <div class="product-info">
+                    <h3>Headphone</h3>
+                    <p class="price">₹2500</p>
+                    <p class="description">Wireless noise-canceling headphones with plush earcups.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Headphone')"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{% static 'store/images/keyboard.jpg' %}" alt="Keyboard">
+                </div>
+                <div class="product-info">
+                    <h3>Keyboard</h3>
+                    <p class="price">₹1500</p>
+                    <p class="description">Tactile RGB mechanical keyboard for fast typing and gaming.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Keyboard')"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{% static 'store/images/mouse.jpg' %}" alt="Mouse">
+                </div>
+                <div class="product-info">
+                    <h3>Mouse</h3>
+                    <p class="price">₹800</p>
+                    <p class="description">Ergonomic wireless optical mouse with adjustable DPI keys.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Mouse')"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{% static 'store/images/printer.jpg' %}" alt="Printer">
+                </div>
+                <div class="product-info">
+                    <h3>Printer</h3>
+                    <p class="price">₹8500</p>
+                    <p class="description">All-in-one color inkjet printer with Wi-Fi connectivity.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Printer')"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{% static 'store/images/smart watch.jpg' %}" alt="Smart Watch">
+                </div>
+                <div class="product-info">
+                    <h3>Smart Watch</h3>
+                    <p class="price">₹3500</p>
+                    <p class="description">Fitness tracker watch with heart rate and sleep monitors.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Smart Watch')"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{% static 'store/images/tablet.jpg' %}" alt="Tablet">
+                </div>
+                <div class="product-info">
+                    <h3>Tablet</h3>
+                    <p class="price">₹18000</p>
+                    <p class="description">Slim 10-inch screen tablet optimal for streaming and reading.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('Tablet')"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                </div>
+            </div>
+
+        
+    
+        </div>
+    </main>
+
+    <footer class="quick-links-footer">
+        <div class="footer-links-container">
+            <a href="{% url 'cart' %}" class="footer-btn"><i class="fas fa-shopping-cart"></i> Cart</a>
+            <a href="{% url 'login' %}" class="footer-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="{% url 'register' %}" class="footer-btn"><i class="fas fa-user-plus"></i> Register</a>
+            <a href="#" class="footer-btn"><i class="fas fa-info-circle"></i> Product Details</a>
+            <a href="{% url 'order' %}" class="footer-btn"><i class="fas fa-box"></i> Place Order</a>
+        </div>
+    </footer>
+
+    <script src="{% static 'store/main.js' %}"></script>
+</body>
+</html>
